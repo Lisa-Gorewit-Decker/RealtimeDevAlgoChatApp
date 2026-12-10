@@ -34,8 +34,7 @@ Guidelines:
 - Keep responses focused and actionable — avoid unnecessary preamble.`;
 
 // POST /api/ai/code-assist
-router.post("/code-assist", aiRateLimit, requireAuth, async (req: Request, res: Response) => {
-  const { messages } = req.body as { messages?: unknown };
+router.post("/code-assist", aiRateLimit, requireAuth, async (req: Request, res: Response) => {  const { messages } = req.body as { messages?: unknown };
 
   if (!Array.isArray(messages) || messages.length === 0) {
     res.status(400).json({ error: "messages array required" });
